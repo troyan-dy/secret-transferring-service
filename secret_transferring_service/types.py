@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import AliasChoices, BaseModel, Field, field_validator
 from pydantic_settings import BaseSettings
 
 MAX_EXPIRE = 10000
@@ -9,8 +9,21 @@ MIN_PASSWORD_LENGTH = 5
 MAX_PASSWORD_LENGTH = 12
 
 
+def validate_password_value(password: str) -> str:
+    if not (MIN_PASSWORD_LENGTH <= len(password) <= MAX_PASSWORD_LENGTH):
+        raise ValueError(
+            f"Value must be between {MIN_PASSWORD_LENGTH} and {MAX_PASSWORD_LENGTH} characters",
+        )
+    if not (password.isascii() and password.isdigit()):
+        raise ValueError("Value must be a valid string of digits, like 04123")
+    return password
+
+
 class Settings(BaseSettings):
-    redis_dsn: str = Field("redis://redis", validation_alias="STACKHERO_REDIS_URL_TLS")
+    redis_dsn: str = Field(
+        default="redis://redis",
+        validation_alias=AliasChoices("REDIS_DSN", "STACKHERO_REDIS_URL_TLS"),
+    )
 
 
 class CreateSecretRequest(BaseModel):
@@ -21,13 +34,7 @@ class CreateSecretRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def validate_password(cls, password: str) -> str:
-        if len(password) < MIN_PASSWORD_LENGTH or len(password) > MAX_PASSWORD_LENGTH:
-            raise ValueError("Value must be longer then 4 and shorter then 12")
-        try:
-            [int(digit) for digit in password]
-        except Exception:
-            raise ValueError("Value must be valid sting of ints, like 04123")
-        return password
+        return validate_password_value(password)
 
 
 class CreateSecretResponse(BaseModel):
@@ -41,13 +48,7 @@ class CheckSecretRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def validate_password(cls, password: str) -> str:
-        if len(password) < MIN_PASSWORD_LENGTH or len(password) > MAX_PASSWORD_LENGTH:
-            raise ValueError("Value must be longer then 4 and shorter then 12")
-        try:
-            [int(digit) for digit in password]
-        except Exception:
-            raise ValueError("Value must be valid sting of ints, like 04123")
-        return password
+        return validate_password_value(password)
 
 
 class CheckSecretResponse(BaseModel):

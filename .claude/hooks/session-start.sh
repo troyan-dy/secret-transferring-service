@@ -16,12 +16,12 @@ if command -v uv >/dev/null 2>&1; then
   if [ ! -x "$VENV_DIR/bin/python" ]; then
     uv venv --python "$PYTHON_VERSION" "$VENV_DIR"
   fi
-  VIRTUAL_ENV="$VENV_DIR" uv pip install -r requirements.txt -r resuirements.dev.txt
+  VIRTUAL_ENV="$VENV_DIR" uv pip install -r requirements.txt -r requirements.dev.txt
 else
   if [ ! -x "$VENV_DIR/bin/python" ]; then
     "python$PYTHON_VERSION" -m venv "$VENV_DIR" 2>/dev/null || python3 -m venv "$VENV_DIR"
   fi
-  "$VENV_DIR/bin/pip" install -r requirements.txt -r resuirements.dev.txt
+  "$VENV_DIR/bin/pip" install -r requirements.txt -r requirements.dev.txt
 fi
 
 # make sure wemake-python-styleguide is available for `make lint` / `make wps`

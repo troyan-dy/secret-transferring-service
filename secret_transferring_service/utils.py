@@ -4,4 +4,5 @@ KEY_SALT = 123
 
 
 def create_key(password: str, token: str) -> str:
-    return hashlib.md5(f"{KEY_SALT}_{token}".encode("utf-8")).hexdigest()
+    raw_key = f"{KEY_SALT}_{password}_{token}".encode("utf-8")
+    return hashlib.sha256(raw_key).hexdigest()

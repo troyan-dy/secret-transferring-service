@@ -1,6 +1,6 @@
 setup:
 	pip3 install -r requirements.txt
-	pip3 install -r resuirements.dev.txt
+	pip3 install -r requirements.dev.txt
 test:
 	python3 -m pytest tests/
 
@@ -16,6 +16,6 @@ format:
 	python3 -m isort secret_transferring_service/ tests/
 
 start:
-	docker-compose up -d --build  && docker-compose logs -f
+	docker compose up -d --build && docker compose logs -f
 stop:
-	docker-compose down
+	docker compose down
