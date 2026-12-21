@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   secret_transferring_service:
     build: .

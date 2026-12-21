@@ -18,7 +18,7 @@ jobs:
           cache: pip
           cache-dependency-path: |
             requirements.txt
-            resuirements.dev.txt
+            requirements.dev.txt
       - name: Install dependencies
         run: |
           make setup
